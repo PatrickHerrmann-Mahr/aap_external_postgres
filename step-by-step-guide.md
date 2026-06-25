@@ -601,7 +601,7 @@ oc exec <source-postgres-pod> -n <source-namespace> -- \
 sha256sum ./<component>.pgc > ./<component>.pgc.sha256
 ```
 
-Repeat for each component. You can automate this with the provided dump script, which uses the same `oc exec` and `oc cp` workflow.
+Repeat for each component. 
 
 ### Step 4.4 — Restore into the external postgres
 
@@ -654,7 +654,6 @@ oc exec <target-postgres-pod> -n <db-namespace> -- \
     -c 'CREATE EXTENSION IF NOT EXISTS hstore;'
 ```
 
-The provided restore script follows the same steps: `oc cp` → `oc exec pg_restore` → `oc exec` cleanup.
 
 ### Step 4.5 — Verify restored data
 
@@ -683,7 +682,7 @@ Create one secret per component in `<aap-namespace>`. Each secret needs:
 
 After migration, **keep the original database names and credentials** — only the host changes.
 
-Use the [AAP external database secrets template](#aap-external-database-secrets-template) in Phase 5, or run the provided secret-generation script to build secrets from operator-managed source secrets automatically.
+Use the [AAP external database secrets template](#aap-external-database-secrets-template) in Phase 5.
 
 ---
 
