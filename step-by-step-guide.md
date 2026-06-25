@@ -226,7 +226,7 @@ spec:
         hostUsers: false
       containers:
         - name: postgres
-          image: <postgres-image>
+          image: <postgres-image> # 'registry.redhat.io/rhel9/postgresql-15..'
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
